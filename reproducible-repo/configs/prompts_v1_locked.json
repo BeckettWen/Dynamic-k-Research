@@ -1,0 +1,458 @@
+{
+  "version": "1.0",
+  "target_decode_tokens": 256,
+  "categories": ["structured", "reasoning", "creative"],
+  "prompts_per_category": 25,
+  "prompts": [
+    {
+      "id": "structured_01",
+      "category": "structured",
+      "subtask": "json_array",
+      "prompt": "Return only a JSON array with 45 objects. The first object is {\"item\": 1, \"status\": \"ready\", \"zone\": \"A1\"}. Increase item by 1 for each object. Keep status as \"ready\" and zone as \"A1\" for every object."
+    },
+    {
+      "id": "structured_02",
+      "category": "structured",
+      "subtask": "json_array",
+      "prompt": "Return only a JSON array with 45 objects representing server nodes. The first object is {\"node_id\": \"srv-01\", \"region\": \"us-west\", \"healthy\": true}. Increment the two-digit number in node_id from srv-01 to srv-45, keeping region and healthy identical."
+    },
+    {
+      "id": "structured_03",
+      "category": "structured",
+      "subtask": "json_array",
+      "prompt": "Return only a JSON array with 40 sensor readings. The first object is {\"sensor\": 1, \"unit\": \"celsius\", \"calibrated\": true, \"mode\": \"auto\"}. Increment sensor from 1 to 40 while keeping all other fields identical."
+    },
+    {
+      "id": "structured_04",
+      "category": "structured",
+      "subtask": "json_array",
+      "prompt": "Return only a JSON array with 40 order records. The first object is {\"order_id\": 1001, \"currency\": \"USD\", \"paid\": true, \"tier\": \"standard\"}. Increase order_id by 1 for each record up to 1040, keeping all other fields unchanged."
+    },
+    {
+      "id": "structured_05",
+      "category": "structured",
+      "subtask": "json_array",
+      "prompt": "Return only a JSON array with 40 badge entries. The first object is {\"badge\": \"B-001\", \"access\": \"floor-2\", \"active\": true}. Increment the three-digit number from B-001 to B-040 with identical access and active values."
+    },
+    {
+      "id": "structured_06",
+      "category": "structured",
+      "subtask": "json_array",
+      "prompt": "Return only a JSON array with 40 shipping crate entries. The first object is {\"crate\": 1, \"warehouse\": \"W3\", \"inspected\": true, \"sealed\": true}. Increment crate from 1 to 40, keeping all other fields identical."
+    },
+    {
+      "id": "structured_07",
+      "category": "structured",
+      "subtask": "json_array",
+      "prompt": "Return only a JSON array with 40 course modules. The first object is {\"module\": 1, \"published\": true, \"credits\": 1, \"format\": \"online\"}. Increment module from 1 to 40 while keeping all other fields identical."
+    },
+    {
+      "id": "structured_08",
+      "category": "structured",
+      "subtask": "json_array",
+      "prompt": "Return only a JSON array with 40 API route entries. The first object is {\"id\": 1, \"method\": \"GET\", \"path\": \"/v1/items/1\", \"auth\": true}. Increment both id and the trailing number in path from 1 to 40."
+    },
+    {
+      "id": "structured_09",
+      "category": "structured",
+      "subtask": "csv_table",
+      "prompt": "Return only CSV text with header: id,sku,warehouse,quantity,status. Output 45 rows starting at 1,SKU-001,NORTH,10,IN_STOCK. Increment id by 1 and the three-digit SKU number by 1 each row while keeping warehouse, quantity, and status identical."
+    },
+    {
+      "id": "structured_10",
+      "category": "structured",
+      "subtask": "csv_table",
+      "prompt": "Return only CSV text with header: row,worker,queue,priority,enabled. Output 45 rows starting at 1,worker_01,default,normal,true. Increment row from 1 to 45 and worker from worker_01 to worker_45, keeping the remaining columns unchanged."
+    },
+    {
+      "id": "structured_11",
+      "category": "structured",
+      "subtask": "csv_table",
+      "prompt": "Return only CSV text with header: ticket_id,team,severity,state. Output 50 rows starting at TKT-101,core,low,open. Increment the number in ticket_id by 1 each row up to TKT-150 while keeping team, severity, and state identical."
+    },
+    {
+      "id": "structured_12",
+      "category": "structured",
+      "subtask": "markdown_table",
+      "prompt": "Return only a Markdown table with columns | Index | Host | Port | Protocol | State |. Output 40 data rows starting with | 1 | host-01 | 8080 | https | up |. Increment Index from 1 to 40 and Host from host-01 to host-40."
+    },
+    {
+      "id": "structured_13",
+      "category": "structured",
+      "subtask": "markdown_table",
+      "prompt": "Return only a Markdown table with columns | Step | Stage | Owner | Verified |. Output 40 data rows starting with | 1 | stage_01 | ops | yes |. Increment Step from 1 to 40 and Stage from stage_01 to stage_40."
+    },
+    {
+      "id": "structured_14",
+      "category": "structured",
+      "subtask": "yaml_config",
+      "prompt": "Return only YAML under a top-level key `workers:` containing 35 list items. The first item has keys `id: 1`, `name: worker-01`, `threads: 4`, `restart: always`. Increment id from 1 to 35 and name from worker-01 to worker-35."
+    },
+    {
+      "id": "structured_15",
+      "category": "structured",
+      "subtask": "yaml_config",
+      "prompt": "Return only YAML under a top-level key `endpoints:` containing 35 list items. The first item has keys `id: 1`, `url: https://api.example.com/v1/node/1`, `timeout_ms: 500`, `retries: 2`. Increment id and the trailing node number from 1 to 35."
+    },
+    {
+      "id": "structured_16",
+      "category": "structured",
+      "subtask": "yaml_config",
+      "prompt": "Return only YAML under a top-level key `schedules:` containing 35 list items. The first item has keys `job: job_01`, `cron: \"0 * * * *\"`, `timezone: UTC`, `enabled: true`. Increment job from job_01 to job_35."
+    },
+    {
+      "id": "structured_17",
+      "category": "structured",
+      "subtask": "toml_config",
+      "prompt": "Return only TOML containing 30 repeated table entries `[[queues]]`. The first entry has `id = 1`, `name = \"queue-01\"`, `max_depth = 1000`, `durable = true`. Increment id from 1 to 30 and name from queue-01 to queue-30."
+    },
+    {
+      "id": "structured_18",
+      "category": "structured",
+      "subtask": "ini_config",
+      "prompt": "Return only INI configuration text with 30 sections `[channel_01]` through `[channel_30]`. Under each section include exactly three lines: `enabled = true`, `buffer_kb = 64`, and `protocol = tcp`."
+    },
+    {
+      "id": "structured_19",
+      "category": "structured",
+      "subtask": "sql_inserts",
+      "prompt": "Return only SQL. Output 35 INSERT statements into table `devices(id, serial, rack, active)`. The first statement is `INSERT INTO devices (id, serial, rack, active) VALUES (1, 'DEV-001', 'R1', TRUE);`. Increment id from 1 to 35 and serial from DEV-001 to DEV-035."
+    },
+    {
+      "id": "structured_20",
+      "category": "structured",
+      "subtask": "sql_inserts",
+      "prompt": "Return only SQL. Output 35 INSERT statements into table `accounts(id, code, plan, verified)`. The first statement is `INSERT INTO accounts (id, code, plan, verified) VALUES (1, 'ACC-001', 'basic', TRUE);`. Increment id from 1 to 35 and code from ACC-001 to ACC-035."
+    },
+    {
+      "id": "structured_21",
+      "category": "structured",
+      "subtask": "code_boilerplate",
+      "prompt": "Return only Python code defining a literal list named `TASKS` with 35 explicit dictionary elements written out one by one (do not use loops or comprehensions). The first element is `{\"task_id\": 1, \"name\": \"task_01\", \"priority\": 1, \"done\": False}`. Increment task_id from 1 to 35 and name from task_01 to task_35."
+    },
+    {
+      "id": "structured_22",
+      "category": "structured",
+      "subtask": "code_boilerplate",
+      "prompt": "Return only Python code defining 25 unit test functions named `test_case_01` through `test_case_25`. Each function takes no arguments and contains exactly two lines: `expected = <N>` and `assert compute(<N>) == expected`, where `<N>` is the integer 1 through 25."
+    },
+    {
+      "id": "structured_23",
+      "category": "structured",
+      "subtask": "code_boilerplate",
+      "prompt": "Return only TypeScript code defining `export const RECORDS = [...]` with 35 objects. The first object is `{ id: 1, key: \"rec_01\", archived: false, version: 1 }`. Increment id from 1 to 35 and key from rec_01 to rec_35."
+    },
+    {
+      "id": "structured_24",
+      "category": "structured",
+      "subtask": "jsonl_logs",
+      "prompt": "Return only JSON Lines (one compact JSON object per line, no array brackets) with 45 lines. Line 1 is `{\"seq\":1,\"level\":\"INFO\",\"service\":\"ingest\",\"ok\":true}`. Increment seq from 1 to 45 while keeping all other fields identical."
+    },
+    {
+      "id": "structured_25",
+      "category": "structured",
+      "subtask": "xml_records",
+      "prompt": "Return only XML wrapped in `<inventory>...</inventory>` containing 35 `<item>` elements. The first element is `<item id=\"1\" code=\"ITM-001\" aisle=\"B2\" available=\"true\" />`. Increment id from 1 to 35 and code from ITM-001 to ITM-035."
+    },
+    {
+      "id": "reasoning_01",
+      "category": "reasoning",
+      "subtask": "cost_and_margin",
+      "prompt": "A maker orders 48 sheets at $2.75 each, pays 8% sales tax on the sheets, and pays $18 shipping with no tax. She uses 5 sheets for prototypes and makes 3 items from each remaining sheet. Explain your calculations step by step, verify your arithmetic, and find the minimum unit price, rounded up to cents, needed to recover the full expense if she expects to sell 80% of the items."
+    },
+    {
+      "id": "reasoning_02",
+      "category": "reasoning",
+      "subtask": "cost_and_margin",
+      "prompt": "A bakery buys 60 kg of flour at $1.80/kg, 15 kg of butter at $7.40/kg, and pays a flat $24 delivery fee. Each batch of pastries uses 1.5 kg of flour and 0.35 kg of butter and yields 18 pastries. Show all steps to find how many full batches can be made, the total ingredient and delivery cost, and the minimum price per pastry (rounded up to the nearest cent) needed to achieve a 35% profit margin if 10% of pastries go unsold."
+    },
+    {
+      "id": "reasoning_03",
+      "category": "reasoning",
+      "subtask": "cost_and_margin",
+      "prompt": "A small print shop leases a printer for $420 per month and pays $0.09 per page for toner and paper. It prints booklets of 24 pages each, with 4% of pages wasted during setup and calibration. In one month, the shop produces 350 finished booklets and sells 320 of them. Walk through every step to calculate total monthly cost, cost per sold booklet, and the unit price required to earn $600 in net profit."
+    },
+    {
+      "id": "reasoning_04",
+      "category": "reasoning",
+      "subtask": "cost_and_margin",
+      "prompt": "A coffee roaster purchases 120 kg of green beans at $6.50/kg plus a 6% import duty on the bean cost and $95 in freight. Roasting causes an 18% weight loss. The roasted beans are packed into 250-gram bags costing $0.45 per bag. Show every calculation step by step to determine how many full bags can be filled, the total cost, and the price per bag needed for a 40% gross margin."
+    },
+    {
+      "id": "reasoning_05",
+      "category": "reasoning",
+      "subtask": "cost_and_margin",
+      "prompt": "An electronics hobbyist buys 200 sensors at $1.45 each with a 10% bulk discount, then pays 7.5% sales tax on the discounted subtotal plus $14 shipping. Six sensors fail testing. Each finished kit uses 4 working sensors and a $3.20 enclosure. Explain step by step how many complete kits can be built, the total outlay, and the minimum selling price per kit to make a $250 profit if 90% of kits sell."
+    },
+    {
+      "id": "reasoning_06",
+      "category": "reasoning",
+      "subtask": "cost_and_margin",
+      "prompt": "A workshop orders 36 wooden planks at $11.50 each and 4 cans of varnish at $18.25 each, paying 9% tax on the entire order. Each bookshelf requires 4 planks and 0.4 cans of varnish, plus $6.50 in hardware. Show every step to determine how many bookshelves can be built, the total expenditure, and the price per bookshelf needed to earn a 25% profit on total expenditure."
+    },
+    {
+      "id": "reasoning_07",
+      "category": "reasoning",
+      "subtask": "cost_and_margin",
+      "prompt": "A catering team prepares boxed lunches for an event. Ingredients cost $5.60 per box for the first 100 boxes and $4.85 per box for every box beyond 100. Packaging costs $0.75 per box, and kitchen rental is a flat $190. If the team prepares 165 boxes and the client pays $11.50 per box, calculate step by step the total cost, total revenue, net profit, and net profit percentage, and verify each number."
+    },
+    {
+      "id": "reasoning_08",
+      "category": "reasoning",
+      "subtask": "cost_and_margin",
+      "prompt": "A textile studio buys 85 meters of fabric at $9.20/meter with a 5% trade discount and $32 shipping. Each jacket uses 2.4 meters of fabric plus $14.50 in zippers and lining. After cutting, 3 jackets are donated as samples and the rest are sold. Show all intermediate steps to find the maximum number of jackets made, total cost, and break-even price per sold jacket rounded up to the nearest cent."
+    },
+    {
+      "id": "reasoning_09",
+      "category": "reasoning",
+      "subtask": "rates_and_scheduling",
+      "prompt": "Two automated packing machines fill boxes on a line. Machine A packs 42 boxes per hour and Machine B packs 54 boxes per hour. Machine A starts at 08:00, Machine B joins at 08:45, and both stop for a 20-minute maintenance check at 11:00. After maintenance, Machine A runs at 90% speed while Machine B runs at full speed. Explain step by step how many boxes are packed by 14:00 and what time they reach 400 boxes."
+    },
+    {
+      "id": "reasoning_10",
+      "category": "reasoning",
+      "subtask": "rates_and_scheduling",
+      "prompt": "A delivery van leaves a depot at 07:30 and drives 105 km on a highway at 70 km/h, then spends 25 minutes unloading at Stop 1. Next, it drives 64 km on local roads at 48 km/h, spends 15 minutes at Stop 2, and returns directly to the depot along a 132 km bypass at 66 km/h. Show every step to compute the arrival time at each stop, total driving time, total elapsed time, and average driving speed."
+    },
+    {
+      "id": "reasoning_11",
+      "category": "reasoning",
+      "subtask": "rates_and_scheduling",
+      "prompt": "A water tank holds 4,800 liters and starts 25% full. Inlet Pipe A fills at 45 liters/minute and Inlet Pipe B fills at 30 liters/minute, while a drain valve leaks at 15 liters/minute. Both pipes run for 35 minutes, then Pipe B is closed while Pipe A and the drain continue until the tank is full. Calculate step by step the volume after 35 minutes, the remaining time needed, and the total time to fill the tank."
+    },
+    {
+      "id": "reasoning_12",
+      "category": "reasoning",
+      "subtask": "rates_and_scheduling",
+      "prompt": "Three technicians—Maya, Omar, and Lin—assemble server racks. Alone, Maya finishes a rack in 4 hours, Omar in 6 hours, and Lin in 5 hours. For a 7-rack deployment, all three work together for 4 hours, then Maya leaves for another site while Omar and Lin finish the remaining racks. Show every fractional and decimal step to find how much work is done in the first 4 hours and the total hours required."
+    },
+    {
+      "id": "reasoning_13",
+      "category": "reasoning",
+      "subtask": "rates_and_scheduling",
+      "prompt": "A battery bank has a usable capacity of 18.4 kWh and starts at 30% charge. Solar panels supply 2.8 kW for 4.5 hours while a workshop draws a constant 0.95 kW load. After that, solar output drops to 0.6 kW for 3 hours while the load rises to 1.4 kW. Walk through every step to calculate the stored energy (in kWh and percentage) at each phase and check whether the battery ever hits 100% or drops below 20%."
+    },
+    {
+      "id": "reasoning_14",
+      "category": "reasoning",
+      "subtask": "rates_and_scheduling",
+      "prompt": "A commuter train travels 210 km between City A and City B. It runs at 90 km/h for the first 75 km, slows to 60 km/h through a 30 km construction zone, stops for 8 minutes at a junction, and covers the remaining distance at 105 km/h. Explain step by step the time for each segment, total travel time in hours and minutes, and the overall average speed including the stop."
+    },
+    {
+      "id": "reasoning_15",
+      "category": "reasoning",
+      "subtask": "probability_and_stats",
+      "prompt": "A quality-control batch contains 120 circuit boards: 75 from Factory X (with a 4% defect rate) and 45 from Factory Y (with an 8% defect rate). If one board is chosen at random, show step by step how to compute the expected number of defective boards from each factory, the overall probability that the chosen board is defective, and the conditional probability that a defective board came from Factory Y using Bayes' theorem."
+    },
+    {
+      "id": "reasoning_16",
+      "category": "reasoning",
+      "subtask": "probability_and_stats",
+      "prompt": "A student's final grade is weighted as follows: homework 20%, lab reports 25%, midterm exam 25%, and final exam 30%. So far, the student has an 88% average on homework, 92% on lab reports, and 78% on the midterm. Explain step by step how many weighted points the student currently has, what minimum score on the final exam is needed to reach an 85% overall average, and whether a 90% overall average is possible."
+    },
+    {
+      "id": "reasoning_17",
+      "category": "reasoning",
+      "subtask": "probability_and_stats",
+      "prompt": "A committee of 4 members is chosen from 6 engineers and 5 designers. Show step by step how to compute the total number of possible committees, the number of committees with exactly 2 engineers and 2 designers, the number of committees with at least 3 engineers, and the probability of each of those two events expressed as both a simplified fraction and a percentage."
+    },
+    {
+      "id": "reasoning_18",
+      "category": "reasoning",
+      "subtask": "probability_and_stats",
+      "prompt": "A cloud service has three independent servers, each with a 96% uptime probability during a peak hour. The service stays operational as long as at least two of the three servers are up. Derive step by step the probability that all three servers are up, exactly two are up, exactly one is up, and none are up; verify that the probabilities sum to 1, and state the overall service availability."
+    },
+    {
+      "id": "reasoning_19",
+      "category": "reasoning",
+      "subtask": "probability_and_stats",
+      "prompt": "A dataset has five latency measurements in milliseconds: 48, 52, 55, 61, and 84. Calculate step by step the arithmetic mean, the median, the sample variance, the sample standard deviation, and the interquartile range (IQR). Then explain briefly how removing the 84 ms outlier changes the mean versus the median."
+    },
+    {
+      "id": "reasoning_20",
+      "category": "reasoning",
+      "subtask": "systems_calculation",
+      "prompt": "A 7-billion-parameter language model is stored in 4-bit quantization (0.5 bytes per parameter) plus 8% metadata overhead for quantization scales and zeros. During autoregressive decoding on a processor with 100 GB/s memory bandwidth, each generated token must read all model weights once. Show every step to estimate the model footprint in GiB and the theoretical memory-bandwidth-limited decode speed in tokens per second, ignoring KV-cache traffic."
+    },
+    {
+      "id": "reasoning_21",
+      "category": "reasoning",
+      "subtask": "systems_calculation",
+      "prompt": "In speculative decoding, suppose a target-only decode step takes 50 ms, each draft token takes 4 ms, and verifying k=4 draft tokens takes 54 ms. If the per-token acceptance probability is constant at alpha = 0.75, compute step by step the expected number of emitted tokens per round (1 + alpha + alpha^2 + alpha^3 + alpha^4), the total round time in milliseconds, the effective decode speed in tokens per second, and the speedup over target-only decoding."
+    },
+    {
+      "id": "reasoning_22",
+      "category": "reasoning",
+      "subtask": "systems_calculation",
+      "prompt": "Now suppose that on a unified-memory chip, target-only decoding takes 50 ms per token, each draft token takes 4.2 ms, and verifying k=8 draft tokens jumps to 84 ms. If a creative-writing prompt has a low acceptance probability of alpha = 0.20, calculate step by step the expected emitted tokens per round for k=8, the total round time, the resulting tokens per second, and the percentage slowdown compared to target-only decoding."
+    },
+    {
+      "id": "reasoning_23",
+      "category": "reasoning",
+      "subtask": "systems_calculation",
+      "prompt": "A transformer model has 28 layers, 4 key-value heads per layer (grouped-query attention), a head dimension of 128, and stores KV-cache tensors in float16 (2 bytes per element). Calculate step by step the exact KV-cache memory required per token (counting both K and V), the total KV-cache size in MiB at a sequence length of 4,096 tokens, and how much extra bandwidth per decode step is needed if the entire 4,096-token KV cache is read once per token."
+    },
+    {
+      "id": "reasoning_24",
+      "category": "reasoning",
+      "subtask": "algebra_and_finance",
+      "prompt": "An investor deposits $12,000 into an account earning 5% annual interest compounded annually, and adds $1,500 at the end of Year 1 and Year 2. Show step by step the balance at the end of Year 1, Year 2, and Year 3, the total principal contributed, and the total interest earned over the three-year period."
+    },
+    {
+      "id": "reasoning_25",
+      "category": "reasoning",
+      "subtask": "geometry_and_scaling",
+      "prompt": "A rectangular community garden measures 18 meters by 12 meters. A gravel walkway of uniform width 1.5 meters is built completely around the outside of the garden, and a cylindrical rainwater tank with radius 0.8 meters and height 2.2 meters is placed in one corner of the walkway. Calculate step by step the garden area, the total outer area, the walkway area, and the tank's volume in cubic meters and liters."
+    },
+    {
+      "id": "creative_01",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write the opening of a short story in which a lighthouse starts casting a shadow into the sky. Follow a maintenance worker on their first night shift. Use concrete sensory details, an unusual clue, and dialogue. Write at least four detailed paragraphs."
+    },
+    {
+      "id": "creative_02",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write the opening of a story set inside a late-night alpine train station where the departure board begins listing cities that no longer exist. Follow a ticket clerk and a reluctant passenger. Include concrete sensory details, tension, and dialogue across at least four detailed paragraphs."
+    },
+    {
+      "id": "creative_03",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write a four-paragraph narrative scene in which an antique clockmaker discovers that one pocket watch in her shop runs backward only when it rains. Include vivid sensory descriptions of the workshop, a visitor with an urgent request, and natural dialogue."
+    },
+    {
+      "id": "creative_04",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write the opening of a story about two marine biologists aboard a research vessel who hear a rhythmic metallic tapping coming from beneath the hull in deep water. Include concrete sensory details, growing unease, and realistic dialogue across at least four detailed paragraphs."
+    },
+    {
+      "id": "creative_05",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write at least four detailed paragraphs describing a desert observatory astronomer who notices a faint, moving reflection on the canyon floor that matches no satellite schedule. Include sensory details of the night air, equipment sounds, and a radio exchange with a colleague."
+    },
+    {
+      "id": "creative_06",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write the opening of a short story set in a secondhand bookstore during a summer power outage, where a customer finds a handwritten map tucked inside a weather-stained atlas. Use rich sensory details, atmosphere, and dialogue across at least four detailed paragraphs."
+    },
+    {
+      "id": "creative_07",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write a four-paragraph narrative about a botanical garden caretaker who unlocks the glass conservatory at dawn and discovers that every fern has turned to face a single locked storage door. Include concrete sensory details, a quiet discovery, and spoken dialogue with a morning volunteer."
+    },
+    {
+      "id": "creative_08",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write the opening of a story set in a coastal salt-harvesting village where the tide recedes farther than anyone remembers, revealing the roof of an unfamiliar stone building. Follow two siblings exploring the wet flats, with vivid sensory details and dialogue across at least four detailed paragraphs."
+    },
+    {
+      "id": "creative_09",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write at least four detailed paragraphs about a night-shift baker who receives a phone call from someone asking for a loaf that her grandmother stopped baking thirty years ago. Include sensory details of the warm kitchen, flour dust, and a revealing conversation."
+    },
+    {
+      "id": "creative_10",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write the opening of a story set on a foggy ferry crossing where the deckhand notices that the compass needle swings sharply every time the boat passes a certain buoy. Include concrete sensory details, maritime atmosphere, and dialogue with the captain across at least four detailed paragraphs."
+    },
+    {
+      "id": "creative_11",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write a four-paragraph scene set in an old municipal archive where a junior archivist opens a mislabeled box and finds reel-to-reel audio tapes recorded from an empty subway tunnel. Include rich sensory details, curiosity, and dialogue with the head archivist."
+    },
+    {
+      "id": "creative_12",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write the opening of a story about a mountain weather-station technician whose anemometer stops spinning even as wind shakes the cabin walls. Include concrete sensory details of the snowstorm, instruments, and a tense radio call across at least four detailed paragraphs."
+    },
+    {
+      "id": "creative_13",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write at least four detailed paragraphs describing a street photographer in a rainy neon district who develops a roll of film and sees the same umbrella-carrying figure standing in every frame taken across four different neighborhoods. Include sensory details and dialogue with a darkroom friend."
+    },
+    {
+      "id": "creative_14",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write the opening of a short story set in a quiet museum after closing hours, where a conservationist restoring a landscape painting uncovers a hidden doorway painted beneath the varnish. Include concrete sensory details, tools, and dialogue with a security guard across at least four detailed paragraphs."
+    },
+    {
+      "id": "creative_15",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write a four-paragraph narrative scene aboard a small orbital relay station where an engineer hears an unscheduled Morse-code chime echoing through the hull ventilation ducts. Include tactile sensory details of microgravity and dialogue with the flight commander."
+    },
+    {
+      "id": "creative_16",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write the opening of a story about a violin luthier who repairs an instrument salvaged from a flooded basement and discovers a folded sheet of ciphered music glued inside the soundbox. Include vivid sensory details of wood, varnish, and dialogue with the instrument's owner across at least four detailed paragraphs."
+    },
+    {
+      "id": "creative_17",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write at least four detailed paragraphs about a forest fire lookout perched in a wooden tower at dusk who spots a steady blue lantern moving along a ridge trail that has been closed since winter. Include concrete sensory details and a radio exchange with base dispatch."
+    },
+    {
+      "id": "creative_18",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write the opening of a story set inside a historic theater undergoing renovation, where a carpenter prying up stage floorboards finds a brass speaking tube that still carries faint voices. Include sensory details of dust, timber, and dialogue with a coworker across at least four detailed paragraphs."
+    },
+    {
+      "id": "creative_19",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write a four-paragraph scene about an urban beekeeper checking rooftop hives at sunrise who notices her bees bringing back bright silver pollen she has never seen before. Include sensory details of the city morning, buzzing hives, and dialogue with a neighbor on the roof."
+    },
+    {
+      "id": "creative_20",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write the opening of a short story about a postal worker sorting unclaimed parcels in a small harbor town who comes across a heavy wooden box addressed to a house that burned down ten years ago. Include sensory details, local color, and dialogue across at least four detailed paragraphs."
+    },
+    {
+      "id": "creative_21",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write at least four detailed paragraphs about a glassblower working late in a dimly lit studio when an unexpected visitor asks her to recreate a fractured lens from a century-old sketch. Include vivid sensory details of heat, glowing glass, and natural dialogue."
+    },
+    {
+      "id": "creative_22",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write the opening of a story set at a remote railway water tower in autumn, where a retired signalman meets a young surveyor measuring distances that do not match the county charts. Include concrete sensory details and dialogue across at least four detailed paragraphs."
+    },
+    {
+      "id": "creative_23",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write a four-paragraph narrative scene set in a subterranean cistern beneath an old stone city, where two acoustic engineers testing echo decay hear a distinct second echo arriving before the first one fades. Include concrete sensory details and dialogue."
+    },
+    {
+      "id": "creative_24",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write the opening of a story about a ceramicist firing a wood-burning kiln overnight in the hills, when a traveler wanders out of the pine mist carrying a broken glaze sample that matches the kiln's exact clay. Include sensory details of smoke, firelight, and dialogue across at least four detailed paragraphs."
+    },
+    {
+      "id": "creative_25",
+      "category": "creative",
+      "subtask": "story_opening",
+      "prompt": "Write at least four detailed paragraphs describing a cartographer aboard an icebreaker who notices that an uncharted shoal appears on sonar only during the hour before midnight. Include concrete sensory details of the bridge, ice cracking, and dialogue with the helmsman."
+    }
+  ]
+}
